@@ -1,0 +1,500 @@
+/* =========================================================
+   GLOBAL STYLE
+   Lapor WiFi Admin
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f6f7fb;
+    color: #24212f;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================================
+   ADMIN LAYOUT
+   ========================================================= */
+
+.admin-layout {
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    background: linear-gradient(
+        180deg,
+        #2d1b69 0%,
+        #241451 100%
+    );
+
+    color: white;
+
+    padding: 26px 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 100;
+}
+
+
+/* BRAND */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 8px;
+    margin-bottom: 40px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sidebar-brand h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.sidebar-brand span {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 11px;
+    color: #bdb4d8;
+}
+
+
+/* MENU */
+
+.sidebar-menu {
+    flex: 1;
+}
+
+.menu-title {
+    padding: 0 14px;
+    margin-bottom: 10px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #9388b5;
+}
+
+.account-title {
+    margin-top: 30px;
+}
+
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    margin-bottom: 5px;
+
+    border-radius: 11px;
+
+    text-decoration: none;
+
+    color: #c9c2da;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.menu-item.active {
+    background: #6244d8;
+    color: white;
+
+    box-shadow: 0 7px 18px rgba(98, 68, 216, 0.28);
+}
+
+.menu-icon {
+    width: 21px;
+    height: 21px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+    padding: 15px 8px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #8066e5;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sidebar-user strong {
+    display: block;
+    font-size: 13px;
+}
+
+.sidebar-user span {
+    display: block;
+    margin-top: 2px;
+
+    color: #a9a1bf;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+    height: 76px;
+
+    padding: 0 34px;
+
+    background: white;
+
+    border-bottom: 1px solid #ececf2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-left {
+    gap: 15px;
+}
+
+.topbar-right {
+    gap: 20px;
+}
+
+
+/* SEARCH */
+
+.search-box {
+    width: 330px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 14px;
+
+    background: #f7f7fa;
+
+    border: 1px solid #ededf2;
+
+    border-radius: 10px;
+
+    color: #999;
+}
+
+.search-box svg {
+    width: 17px;
+    height: 17px;
+}
+
+.search-box input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 13px;
+
+    color: #333;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+
+/* MOBILE MENU */
+
+.mobile-menu-button {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    color: #555;
+
+    cursor: pointer;
+}
+
+
+/* NOTIFICATION */
+
+.notification-button {
+    position: relative;
+
+    border: none;
+    background: transparent;
+
+    color: #555;
+
+    cursor: pointer;
+}
+
+.notification-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.notification-dot {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 7px;
+    height: 7px;
+
+    background: #e85d75;
+
+    border: 2px solid white;
+
+    border-radius: 50%;
+}
+
+
+/* PROFILE */
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+}
+
+.profile-avatar {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #6244d8;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-info strong {
+    display: block;
+
+    font-size: 13px;
+    color: #29263a;
+}
+
+.profile-info span {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 10px;
+    color: #999;
+}
+
+.profile-arrow {
+    width: 15px;
+    height: 15px;
+
+    color: #888;
+}
+
+
+/* =========================================================
+   RESPONSIVE GLOBAL
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+    }
+
+    .search-box {
+        width: 240px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .topbar {
+        height: 68px;
+        padding: 0 18px;
+    }
+
+    .mobile-menu-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .search-box {
+        width: 210px;
+    }
+
+    .profile-info,
+    .profile-arrow {
+        display: none;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .topbar {
+        padding: 0 14px;
+    }
+
+    .search-box {
+        width: 150px;
+    }
+
+    .topbar-right {
+        gap: 12px;
+    }
+
+}

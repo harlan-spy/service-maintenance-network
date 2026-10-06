@@ -1,0 +1,471 @@
+/* =========================================================
+   REGISTER / AUTH - FULL SCREEN
+   ========================================================= */
+
+.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.auth-container {
+    width: 100%;
+    min-height: 100vh;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 47% 53%;
+    overflow: hidden;
+}
+
+/* =========================================================
+   BAGIAN KIRI
+   ========================================================= */
+
+.auth-visual {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.auth-visual::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    top: -190px;
+    left: -210px;
+}
+
+.auth-visual::after {
+    content: "";
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    right: -310px;
+    bottom: -310px;
+}
+
+.visual-content {
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 55px 65px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+}
+
+.visual-content .brand-mark {
+    margin-bottom: 80px;
+}
+
+.visual-label {
+    color: #6fa2ee;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.visual-content h1 {
+    font-size: clamp(32px, 3vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+.visual-content > p {
+    max-width: 450px;
+    color: #a9b9cd;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* =========================================================
+   WIFI ILLUSTRATION
+   ========================================================= */
+
+.wifi-illustration {
+    width: 250px;
+    height: 220px;
+    position: relative;
+    margin: 60px auto 35px;
+}
+
+.wifi-ring {
+    position: absolute;
+    left: 50%;
+    border: 10px solid transparent;
+    border-top-color: #4c8cf0;
+    border-radius: 50%;
+    transform: translateX(-50%) rotate(-45deg);
+}
+
+.ring-one {
+    width: 200px;
+    height: 200px;
+    top: 0;
+}
+
+.ring-two {
+    width: 140px;
+    height: 140px;
+    top: 32px;
+}
+
+.ring-three {
+    width: 78px;
+    height: 78px;
+    top: 63px;
+}
+
+.wifi-dot {
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 126px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+/* =========================================================
+   BAGIAN BAWAH KIRI
+   ========================================================= */
+
+.visual-bottom {
+    margin-top: auto;
+    display: flex;
+    gap: 30px;
+    color: #7187a4;
+    font-size: 10px;
+}
+
+/* =========================================================
+   BAGIAN KANAN
+   ========================================================= */
+
+.auth-form-section {
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.auth-form-wrapper {
+    width: min(430px, 78%);
+}
+
+.mobile-brand {
+    display: none;
+}
+
+/* =========================================================
+   JUDUL FORM
+   ========================================================= */
+
+.form-heading {
+    margin-bottom: 32px;
+}
+
+.heading-small {
+    display: block;
+    color: var(--blue);
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-heading h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: -0.7px;
+    color: var(--navy);
+}
+
+.form-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 10px 0 0;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 7px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 14px 0 40px;
+    border: 1px solid #dfe5ed;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #26364d;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #a1aaba;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(76, 140, 240, 0.08);
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b98ab;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* =========================================================
+   ERROR / SUCCESS
+   ========================================================= */
+
+.form-message {
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0 16px;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.form-message ul {
+    margin: 0;
+    padding-left: 17px;
+}
+
+.form-message.error {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c;
+}
+
+.form-message.success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.full-button {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.full-button:hover {
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   LOGIN / REGISTER SWITCH
+   ========================================================= */
+
+.auth-switch {
+    text-align: center;
+    margin-top: 24px;
+    color: #8993a3;
+    font-size: 10px;
+}
+
+.auth-switch a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   DEMO ACCOUNT
+   ========================================================= */
+
+.demo-account {
+    margin-top: 24px;
+    background: #f5f8fc;
+    border: 1px solid #e7edf5;
+    border-radius: 10px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 9px;
+    color: #7b8798;
+}
+
+.demo-account strong {
+    color: #334155;
+    font-size: 10px;
+    margin-bottom: 2px;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .auth-container {
+        grid-template-columns: 44% 56%;
+    }
+
+    .visual-content {
+        padding: 45px 45px;
+    }
+
+    .visual-content .brand-mark {
+        margin-bottom: 60px;
+    }
+
+    .visual-content h1 {
+        font-size: 32px;
+    }
+
+    .auth-form-wrapper {
+        width: min(400px, 80%);
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .auth-page {
+        min-height: 100vh;
+        padding: 0;
+    }
+
+    .auth-container {
+        width: 100%;
+        min-height: 100vh;
+        grid-template-columns: 1fr;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+
+    .auth-form-section {
+        min-height: 100vh;
+        padding: 45px 0;
+    }
+
+    .auth-form-wrapper {
+        width: min(420px, 86%);
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 45px;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--navy);
+    }
+
+    .mobile-brand .brand-mark {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .form-heading h2 {
+        font-size: 28px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .auth-form-section {
+        padding: 30px 0;
+    }
+
+    .auth-form-wrapper {
+        width: 88%;
+    }
+
+    .mobile-brand {
+        margin-bottom: 35px;
+    }
+
+    .form-heading {
+        margin-bottom: 26px;
+    }
+
+    .form-heading h2 {
+        font-size: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+}

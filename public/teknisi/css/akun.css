@@ -1,0 +1,373 @@
+/* =========================================================
+   LAPOR WIFI - HALAMAN GANTI AKUN
+========================================================= */
+
+
+/* =========================================================
+   SECTION AKUN
+========================================================= */
+
+.page-section {
+    width: 100%;
+}
+
+
+/* =========================================================
+   AKUN YANG SEDANG LOGIN
+========================================================= */
+
+.account-current-card {
+    width: 100%;
+    min-height: 165px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 28px;
+
+    padding: 35px 40px;
+    margin-top: 30px;
+
+    background: #fffbea;
+
+    border: 1px solid #f3c400;
+
+    border-radius: 24px;
+
+    box-sizing: border-box;
+}
+
+
+/* ICON */
+
+.account-current-icon {
+    width: 86px;
+    height: 86px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffc400;
+
+    border-radius: 22px;
+
+    color: #10213f;
+
+    font-size: 42px;
+    font-weight: 700;
+}
+
+
+/* INFO AKUN */
+
+.account-current-info {
+    min-width: 0;
+}
+
+.account-current-info .section-label {
+    display: block;
+
+    margin-bottom: 7px;
+}
+
+.account-current-info h3 {
+    margin: 0 0 3px;
+
+    color: #10213f;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.account-current-info p {
+    margin: 0;
+
+    color: #71809a;
+
+    font-size: 18px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   LOGOUT CARD
+========================================================= */
+
+.logout-card {
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 40px 45px;
+
+    background: #ffffff;
+
+    border: 1px solid #e1e6ee;
+
+    border-radius: 24px;
+
+    box-sizing: border-box;
+
+    display: grid;
+
+    grid-template-columns: 280px minmax(0, 1fr) 220px;
+
+    align-items: center;
+
+    gap: 35px;
+
+    box-shadow:
+        0 8px 30px rgba(20, 35, 60, 0.04);
+}
+
+
+/* =========================================================
+   JUDUL LOGOUT
+========================================================= */
+
+.logout-card h3 {
+    margin: 0;
+
+    color: #10213f;
+
+    font-size: 28px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   DESKRIPSI LOGOUT
+========================================================= */
+
+.logout-card p {
+    margin: 0;
+
+    color: #71809a;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   TOMBOL KELUAR & GANTI AKUN
+========================================================= */
+
+.logout-button {
+    width: 220px;
+    height: 60px;
+
+    min-width: 220px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 0 22px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: #ffc400;
+
+    color: #10213f;
+
+    font-family: inherit;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* PANAH */
+
+.logout-button span {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+
+    font-size: 24px;
+
+    line-height: 1;
+}
+
+
+/* HOVER */
+
+.logout-button:hover {
+    background: #f5b900;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(255, 196, 0, 0.25);
+}
+
+
+/* CLICK */
+
+.logout-button:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.main-content footer {
+    margin-top: 40px;
+
+    padding: 20px 0;
+
+    text-align: center;
+
+    color: #71809a;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .logout-card {
+        grid-template-columns: 240px minmax(0, 1fr);
+
+        gap: 25px;
+    }
+
+    .logout-button {
+        width: 220px;
+
+        grid-column: 2;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .account-current-card {
+        min-height: auto;
+
+        padding: 25px;
+
+        gap: 18px;
+    }
+
+
+    .account-current-icon {
+        width: 65px;
+        height: 65px;
+
+        border-radius: 18px;
+
+        font-size: 30px;
+    }
+
+
+    .account-current-info h3 {
+        font-size: 22px;
+    }
+
+
+    .account-current-info p {
+        font-size: 16px;
+    }
+
+
+    .logout-card {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+        padding: 28px;
+    }
+
+
+    .logout-card h3 {
+        font-size: 23px;
+    }
+
+
+    .logout-card p {
+        font-size: 16px;
+
+        line-height: 1.6;
+    }
+
+
+    .logout-button {
+        width: 220px;
+
+        min-width: 220px;
+
+        height: 58px;
+    }
+}
+
+
+/* =========================================================
+   HP KECIL
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .account-current-card {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    .logout-button {
+        width: 100%;
+
+        min-width: 0;
+    }
+}

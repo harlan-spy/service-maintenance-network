@@ -1,0 +1,732 @@
+/* =========================================================
+   TEKNISI PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.page-content {
+    padding: 30px 34px 40px;
+}
+
+
+.breadcrumb {
+    margin-bottom: 10px;
+
+    color: #8c8995;
+
+    font-size: 12px;
+}
+
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+
+.page-header h1 {
+    color: #29263a;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+.page-header p {
+    margin-top: 5px;
+
+    color: #8b8793;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   ADD BUTTON
+   ========================================================= */
+
+.add-technician-button {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 10px 15px;
+
+    background: #6244d8;
+
+    border: none;
+    border-radius: 9px;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.add-technician-button:hover {
+    background: #5336c2;
+}
+
+
+.add-technician-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* =========================================================
+   STATISTICS
+   ========================================================= */
+
+.technician-stat-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+}
+
+
+.technician-stat-card {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 18px;
+
+    background: white;
+
+    border: 1px solid #eeeeF3;
+
+    border-radius: 14px;
+
+    box-shadow: 0 4px 15px rgba(35, 25, 70, 0.035);
+}
+
+
+.technician-stat-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+}
+
+
+.technician-stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+.technician-stat-icon.purple {
+    background: #eee9ff;
+
+    color: #6244d8;
+}
+
+
+.technician-stat-icon.green {
+    background: #e5f8ed;
+
+    color: #35945e;
+}
+
+
+.technician-stat-icon.orange {
+    background: #fff3dd;
+
+    color: #d18a1b;
+}
+
+
+.technician-stat-icon.blue {
+    background: #e8f1ff;
+
+    color: #397bcf;
+}
+
+
+.technician-stat-card span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #898591;
+
+    font-size: 11px;
+}
+
+
+.technician-stat-card strong {
+    display: block;
+
+    color: #302d3c;
+
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.technician-card {
+    background: white;
+
+    border: 1px solid #eeeeF3;
+
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(35, 25, 70, 0.035);
+
+    overflow: hidden;
+}
+
+
+.technician-card-header {
+    padding: 22px;
+}
+
+
+.technician-card-header h3 {
+    color: #302d3c;
+
+    font-size: 15px;
+}
+
+
+.technician-card-header p {
+    margin-top: 4px;
+
+    color: #9995a2;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   FILTER
+   ========================================================= */
+
+.technician-filter {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 22px 20px;
+}
+
+
+.technician-search {
+    flex: 1;
+
+    min-width: 200px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 13px;
+
+    background: #f8f8fb;
+
+    border: 1px solid #eceaf1;
+
+    border-radius: 9px;
+
+    color: #9995a2;
+}
+
+
+.technician-search svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+.technician-search input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #444;
+
+    font-size: 11px;
+}
+
+
+.technician-search input::placeholder {
+    color: #aaa6b1;
+}
+
+
+.technician-status-filter {
+    min-width: 170px;
+
+    padding: 10px 12px;
+
+    background: white;
+
+    border: 1px solid #e8e6ed;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    color: #696572;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+
+.technician-status-filter:focus {
+    border-color: #6244d8;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.technician-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+.technician-table {
+    width: 100%;
+
+    min-width: 1000px;
+
+    border-collapse: collapse;
+}
+
+
+.technician-table th {
+    padding: 13px 20px;
+
+    background: #faf9fc;
+
+    border-top: 1px solid #f0eef4;
+    border-bottom: 1px solid #f0eef4;
+
+    color: #888490;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+
+.technician-table td {
+    padding: 15px 20px;
+
+    border-bottom: 1px solid #f1eff4;
+
+    color: #716d79;
+
+    font-size: 11px;
+
+    vertical-align: middle;
+}
+
+
+.technician-table tbody tr {
+    transition: 0.2s;
+}
+
+
+.technician-table tbody tr:hover {
+    background: #fbfaff;
+}
+
+
+.technician-table td > strong {
+    color: #494552;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   TECHNICIAN INFO
+   ========================================================= */
+
+.technician-info {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.technician-table-avatar {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eee9ff;
+
+    border-radius: 10px;
+
+    color: #6244d8;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.technician-info strong {
+    display: block;
+
+    color: #4b4754;
+
+    font-size: 11px;
+}
+
+
+.technician-info span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #aaa6b0;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   SKILL
+   ========================================================= */
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 4px;
+}
+
+
+.skill-list span {
+    display: inline-flex;
+
+    padding: 4px 7px;
+
+    background: #f3f0ff;
+
+    border-radius: 5px;
+
+    color: #6b54bd;
+
+    font-size: 8px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ACTIVE REPORT
+   ========================================================= */
+
+.active-report-count {
+    color: #6244d8;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+.available-report {
+    color: #aaa6b0;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.technician-status {
+    display: inline-flex;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+.technician-status.active {
+    background: #e5f8ed;
+
+    color: #35945e;
+}
+
+
+.technician-status.busy {
+    background: #fff3dd;
+
+    color: #b77a19;
+}
+
+
+.technician-status.inactive {
+    background: #f1f0f3;
+
+    color: #88848f;
+}
+
+
+/* =========================================================
+   DETAIL BUTTON
+   ========================================================= */
+
+.detail-technician-button {
+    padding: 7px 12px;
+
+    background: #f1edff;
+
+    border: none;
+
+    border-radius: 7px;
+
+    color: #6244d8;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.detail-technician-button:hover {
+    background: #6244d8;
+
+    color: white;
+}
+
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+
+.technician-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 22px;
+}
+
+
+.technician-pagination-info {
+    color: #9995a2;
+
+    font-size: 10px;
+}
+
+
+.technician-pagination-info strong {
+    color: #65616e;
+}
+
+
+.technician-pagination-buttons {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+.tech-page {
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+
+    border: 1px solid #e9e7ef;
+
+    border-radius: 7px;
+
+    color: #77737f;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.tech-page svg {
+    width: 13px;
+    height: 13px;
+}
+
+
+.tech-page:hover {
+    border-color: #6244d8;
+
+    color: #6244d8;
+}
+
+
+.tech-page.active {
+    background: #6244d8;
+
+    border-color: #6244d8;
+
+    color: white;
+}
+
+
+.tech-page.disabled {
+    color: #c5c2ca;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .technician-stat-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .page-content {
+        padding: 22px 18px 30px;
+    }
+
+
+    .page-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 14px;
+    }
+
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+
+    .technician-filter {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .technician-search {
+        width: 100%;
+    }
+
+
+    .technician-status-filter {
+        width: 100%;
+    }
+
+
+    .technician-pagination {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .page-content {
+        padding: 18px 14px 25px;
+    }
+
+
+    .technician-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .technician-card-header {
+        padding: 18px 16px;
+    }
+
+
+    .technician-filter {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+
+    .technician-pagination {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+}
