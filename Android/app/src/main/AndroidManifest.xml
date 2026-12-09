@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:label="Service Maintenance"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ServiceMaintenance">
+
+        <!-- Halaman Beranda -->
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
+
+        <!-- Halaman Daftar Tugas -->
+        <activity
+            android:name=".TugasActivity"
+            android:exported="false" />
+
+        <!-- Halaman Detail Tugas -->
+        <activity
+            android:name=".DetailTugasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RiwayatActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ProfilActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DataDiriActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SecurityAccountActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ChangePasswordActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".NotifikasiActivity"
+            android:exported="false" />
+
+
+        <!-- Halaman Login / Utama -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
