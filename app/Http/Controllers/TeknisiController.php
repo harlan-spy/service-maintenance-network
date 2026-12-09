@@ -6,6 +6,7 @@ use App\Models\Teknisi;
 use App\Models\Perbaikan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class TeknisiController extends Controller
 {
@@ -120,17 +121,13 @@ class TeknisiController extends Controller
 
     /**
      * Dashboard Teknisi
-     *
-     * Teknisi diambil berdasarkan akun yang sedang login.
      */
     public function dashboard()
     {
-        
         $user = Auth::user();
-        
+
         $teknisi = Teknisi::where('user_id', $user->id)
             ->firstOrFail();
-            
 
         $perbaikans = Perbaikan::with('laporan.user')
             ->where('teknisi_id', $teknisi->id)
@@ -144,8 +141,8 @@ class TeknisiController extends Controller
             ->count();
 
         $dikerjakan = $perbaikans
-            ->where('status', 'Diproses')
-            ->count();
+        ->whereIn('status', ['Menunggu', 'Diproses'])
+        ->count();
 
         $selesai = $perbaikans
             ->where('status', 'Selesai')
@@ -167,77 +164,185 @@ class TeknisiController extends Controller
         );
     }
 
+    /**
+     * Daftar tugas teknisi
+     */
     public function tugas()
-{
-    $user = Auth::user();
+    {
+        $user = Auth::user();
 
-    $teknisi = Teknisi::where('user_id', $user->id)
-        ->firstOrFail();
+        $teknisi = Teknisi::where('user_id', $user->id)
+            ->firstOrFail();
 
-    $perbaikans = Perbaikan::with('laporan.user')
-        ->where('teknisi_id', $teknisi->id)
-        ->latest()
-        ->get();
+        $perbaikans = Perbaikan::with('laporan.user')
+            ->where('teknisi_id', $teknisi->id)
+            ->latest()
+            ->get();
 
-    return view('teknisi.tugas', compact(
-        'teknisi',
-        'perbaikans'
-    ));
-}
+        return view('teknisi.tugas', compact(
+            'teknisi',
+            'perbaikans'
+        ));
+    }
 
-public function akun()
-{
-    $user = Auth::user();
+    /**
+     * Mulai mengerjakan satu tugas yang menunggu
+     */
+    public function mulaiTugas(int $id)
+    {
+        $user = Auth::user();
 
-    $teknisi = Teknisi::where('user_id', $user->id)
-        ->firstOrFail();
+        $teknisi = Teknisi::where('user_id', $user->id)
+            ->firstOrFail();
 
-    return view('teknisi.akun', compact('teknisi'));
-}
+        $berhasil = DB::transaction(function () use ($id, $teknisi) {
 
-public function riwayat()
-{
-    $user = Auth::user();
+            // Kunci data teknisi agar tidak memulai dua tugas bersamaan.
+            $teknisi = Teknisi::where('id', $teknisi->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-    $teknisi = Teknisi::where('user_id', $user->id)
-        ->firstOrFail();
+            // Ambil tugas milik teknisi yang sedang login.
+            $perbaikan = Perbaikan::where('id', $id)
+                ->where('teknisi_id', $teknisi->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-    $perbaikans = Perbaikan::with('laporan.user')
-        ->where('teknisi_id', $teknisi->id)
-        ->where('status', 'Selesai')
-        ->latest()
-        ->get();
+            // Tugas harus berstatus Menunggu.
+            if ($perbaikan->status !== 'Menunggu') {
+                return false;
+            }
 
-    return view('teknisi.riwayat', compact(
-        'teknisi',
-        'perbaikans'
-    ));
-}
-public function selesaikanTugas(int $id)
-{
-    $user = Auth::user();
+            // Cek apakah teknisi masih punya tugas Diproses.
+            $masihMengerjakan = Perbaikan::where(
+                'teknisi_id',
+                $teknisi->id
+            )
+                ->where('status', 'Diproses')
+                ->exists();
 
-    $teknisi = Teknisi::where('user_id', $user->id)
-        ->firstOrFail();
+            if ($masihMengerjakan) {
+                return false;
+            }
 
-    $perbaikan = Perbaikan::where('id', $id)
-        ->where('teknisi_id', $teknisi->id)
-        ->firstOrFail();
+            // Mulai tugas yang dipilih.
+            $perbaikan->update([
+                'status' => 'Diproses',
+                'tanggal_mulai' => now(),
+            ]);
 
-    $perbaikan->update([
-        'status' => 'Selesai',
-    ]);
+            // Update status laporan.
+            $perbaikan->laporan->update([
+                'status' => 'Diproses',
+            ]);
 
-    $perbaikan->laporan->update([
-        'status' => 'Selesai',
-    ]);
+            // Teknisi menjadi sibuk.
+            $teknisi->update([
+                'status' => 'Sibuk',
+            ]);
 
-    $teknisi->update([
-        'status' => 'Tersedia',
-    ]);
+            return true;
+        });
 
-    return redirect()
-        ->route('teknisi.tugas')
-        ->with('success', 'Tugas berhasil diselesaikan.');
-}
+        if (!$berhasil) {
+            return back()->with(
+                'error',
+                'Tidak bisa memulai tugas. Selesaikan tugas yang sedang diproses terlebih dahulu.'
+            );
+        }
+
+        return redirect()
+            ->route('teknisi.tugas')
+            ->with('success', 'Tugas berhasil dimulai.');
+    }
+
+    /**
+     * Halaman akun teknisi
+     */
+    public function akun()
+    {
+        $user = Auth::user();
+
+        $teknisi = Teknisi::where('user_id', $user->id)
+            ->firstOrFail();
+
+        return view('teknisi.akun', compact('teknisi'));
+    }
+
+    /**
+     * Riwayat tugas selesai
+     */
+    public function riwayat()
+    {
+        $user = Auth::user();
+
+        $teknisi = Teknisi::where('user_id', $user->id)
+            ->firstOrFail();
+
+        $perbaikans = Perbaikan::with('laporan.user')
+            ->where('teknisi_id', $teknisi->id)
+            ->where('status', 'Selesai')
+            ->latest()
+            ->get();
+
+        return view('teknisi.riwayat', compact(
+            'teknisi',
+            'perbaikans'
+        ));
+    }
+
+    /**
+     * Menyelesaikan tugas yang sedang diproses
+     */
+    public function selesaikanTugas(int $id)
+    {
+        $user = Auth::user();
+
+        $teknisi = Teknisi::where('user_id', $user->id)
+            ->firstOrFail();
+
+        DB::transaction(function () use ($id, $teknisi) {
+
+            $teknisi = Teknisi::where('id', $teknisi->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $perbaikan = Perbaikan::where('id', $id)
+                ->where('teknisi_id', $teknisi->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            // Hanya tugas Diproses yang bisa diselesaikan.
+            if ($perbaikan->status !== 'Diproses') {
+                abort(403, 'Tugas ini belum dalam proses pengerjaan.');
+            }
+
+            $perbaikan->update([
+                'status' => 'Selesai',
+                'tanggal_selesai' => now(),
+            ]);
+
+            $perbaikan->laporan->update([
+                'status' => 'Selesai',
+            ]);
+
+            // Cek apakah masih ada tugas lain yang Diproses.
+            $masihMengerjakan = Perbaikan::where(
+                'teknisi_id',
+                $teknisi->id
+            )
+                ->where('status', 'Diproses')
+                ->exists();
+
+            $teknisi->update([
+                'status' => $masihMengerjakan
+                    ? 'Sibuk'
+                    : 'Tersedia',
+            ]);
+        });
+
+        return redirect()
+            ->route('teknisi.tugas')
+            ->with('success', 'Tugas berhasil diselesaikan.');
+    }
 }

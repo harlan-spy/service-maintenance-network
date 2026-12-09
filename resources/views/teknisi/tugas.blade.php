@@ -2,9 +2,7 @@
 <html lang="id">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
@@ -14,7 +12,6 @@
         rel="stylesheet"
         href="{{ asset('teknisi/css/teknisi.css') }}"
     >
-
 </head>
 
 <body>
@@ -430,13 +427,22 @@
 
                         @if($statusDatabase === 'menunggu')
 
-                            <button
-                                type="button"
-                                class="task-button"
-                                onclick="ambilTugas(this)"
+                            <form
+                                method="POST"
+                                action="{{ route('teknisi.tugas.ambil', $perbaikan->id) }}"
                             >
-                                Ambil Tugas
-                            </button>
+
+                                @csrf
+
+                                <button
+                                    type="submit"
+                                    class="task-button"
+                                    {{ $perbaikans->contains('status', 'Diproses') ? 'disabled' : '' }}
+                                >
+                                    Ambil Tugas
+                                </button>
+
+                            </form>
 
 
                         @elseif($statusDatabase === 'diproses')
@@ -542,55 +548,6 @@
 <script>
 
     /* =====================================================
-       AMBIL TUGAS
-    ====================================================== */
-
-    function ambilTugas(button) {
-
-        const card =
-            button.closest(".task-card");
-
-        const status =
-            card.querySelector(".task-status");
-
-
-        // Ubah status data
-
-        card.dataset.status =
-            "dikerjakan";
-
-
-        // Ubah tulisan status
-
-        status.textContent =
-            "Dikerjakan";
-
-
-        // Ubah class status
-
-        status.className =
-            "task-status process";
-
-
-        // Ubah tombol
-
-        button.textContent =
-            "Tandai Selesai";
-
-
-        // Hapus fungsi onclick lama
-
-        button.onclick = null;
-
-
-        // Jalankan filter lagi
-
-        filterTasks();
-
-    }
-
-
-    /* =====================================================
        SEARCH + FILTER
     ====================================================== */
 
@@ -692,6 +649,7 @@
     );
 
 </script>
+
 
 </body>
 

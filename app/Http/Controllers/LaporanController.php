@@ -223,8 +223,9 @@ class LaporanController extends Controller
             'perbaikans.teknisi'
         ])->findOrFail($id);
 
-        $teknisis = Teknisi::where('status', 'Tersedia')
-            ->orderBy('nama')
+        // Semua teknisi bisa dipilih admin,
+        // termasuk teknisi yang sedang Sibuk.
+        $teknisis = Teknisi::orderBy('nama')
             ->get();
 
         return view('admin.detail-laporan', compact(
@@ -247,40 +248,43 @@ class LaporanController extends Controller
 
         $laporan = Laporan::findOrFail($id);
 
-        $teknisi = Teknisi::where('id', $request->teknisi_id)
-            ->where('status', 'Tersedia')
-            ->first();
+        $teknisi = Teknisi::find($request->teknisi_id);
 
         if (!$teknisi) {
             return redirect()
                 ->back()
-                ->with('error', 'Teknisi tidak tersedia.');
+                ->with('error', 'Teknisi tidak ditemukan.');
         }
 
+        // Tugas baru selalu masuk Menunggu.
+        // Tidak langsung masuk Diproses.
         Perbaikan::updateOrCreate(
             [
                 'laporan_id' => $laporan->id,
             ],
             [
                 'teknisi_id' => $teknisi->id,
-                'status' => 'Diproses',
-                'tanggal_mulai' => now(),
+                'status' => 'Menunggu',
+                'tanggal_mulai' => null,
+                'tanggal_selesai' => null,
             ]
         );
 
+        // Status laporan tetap Menunggu
+        // sampai teknisi mulai mengerjakannya.
         $laporan->update([
-            'status' => 'Diproses',
+            'status' => 'Menunggu',
         ]);
 
-        $teknisi->update([
-            'status' => 'Sibuk',
-        ]);
+        // Status teknisi tidak diubah di sini.
+        // Status Sibuk/Tersedia ditentukan
+        // berdasarkan tugas yang sedang Diproses.
 
         return redirect()
             ->route('admin.detail-laporan', [
                 'id' => $laporan->id
             ])
-            ->with('success', 'Teknisi berhasil ditugaskan.');
+            ->with('success', 'Tugas berhasil diberikan kepada teknisi dan masuk daftar Menunggu.');
     }
 
     /**

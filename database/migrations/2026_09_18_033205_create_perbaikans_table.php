@@ -23,9 +23,10 @@ return new class extends Migration
             $table->text('perintah_admin')->nullable();
 
             $table->enum('status', [
+                'Menunggu',
                 'Diproses',
                 'Selesai'
-            ])->default('Diproses');
+            ])->default('Menunggu');
 
             $table->text('catatan_teknisi')->nullable();
 

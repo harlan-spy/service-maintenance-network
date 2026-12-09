@@ -41,7 +41,7 @@
             <div class="showcase-text">
 
                 <span class="showcase-label">
-                    ADMINISTRATOR
+                    ADMIN
                 </span>
 
                 <h1>

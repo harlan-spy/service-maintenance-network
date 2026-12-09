@@ -6,6 +6,8 @@ use App\Models\Perbaikan;
 use App\Models\Laporan;
 use App\Models\Teknisi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PerbaikanController extends Controller
 {
@@ -22,7 +24,8 @@ class PerbaikanController extends Controller
     }
 
     /**
-     * Menugaskan teknisi ke laporan (Admin)
+     * Admin memberikan tugas kepada teknisi
+     * Tugas baru otomatis masuk Menunggu
      */
     public function store(Request $request)
     {
@@ -32,20 +35,25 @@ class PerbaikanController extends Controller
             'perintah_admin' => 'nullable|string',
         ]);
 
-        Perbaikan::create([
-            'laporan_id' => $request->laporan_id,
-            'teknisi_id' => $request->teknisi_id,
-            'perintah_admin' => $request->perintah_admin,
-            'status' => 'Diproses',
-        ]);
+        DB::transaction(function () use ($request) {
 
-        // Status laporan ikut berubah
-        Laporan::where('id', $request->laporan_id)
-            ->update([
-                'status' => 'Diproses',
+            Perbaikan::create([
+                'laporan_id' => $request->laporan_id,
+                'teknisi_id' => $request->teknisi_id,
+                'perintah_admin' => $request->perintah_admin,
+                'status' => 'Menunggu',
             ]);
 
-        return back()->with('success', 'Teknisi berhasil ditugaskan.');
+            Laporan::where('id', $request->laporan_id)
+                ->update([
+                    'status' => 'Menunggu',
+                ]);
+        });
+
+        return back()->with(
+            'success',
+            'Tugas berhasil diberikan dan masuk ke daftar Menunggu teknisi.'
+        );
     }
 
     /**
@@ -60,33 +68,76 @@ class PerbaikanController extends Controller
     }
 
     /**
-     * Update status oleh Teknisi/Admin
+     * Update status tugas oleh Teknisi/Admin
+     *
+     * Hanya boleh ada satu tugas Diproses
+     * untuk setiap teknisi.
      */
     public function update(Request $request, int $id)
     {
-        $perbaikan = Perbaikan::findOrFail($id);
-
         $request->validate([
-            'status' => 'required|in:Diproses,Selesai',
+            'status' => 'required|in:Menunggu,Diproses,Selesai',
             'catatan_teknisi' => 'nullable|string',
             'tanggal_mulai' => 'nullable|date',
             'tanggal_selesai' => 'nullable|date',
         ]);
 
-        $perbaikan->update([
-            'status' => $request->status,
-            'catatan_teknisi' => $request->catatan_teknisi,
-            'tanggal_mulai' => $request->tanggal_mulai,
-            'tanggal_selesai' => $request->tanggal_selesai,
-        ]);
+        DB::transaction(function () use ($request, $id) {
 
-        // Status laporan ikut berubah
-        Laporan::where('id', $perbaikan->laporan_id)
-            ->update([
+            $perbaikan = Perbaikan::where('id', $id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            // Kunci data teknisi agar dua tugas
+            // tidak bisa dimulai bersamaan.
+            Teknisi::where('id', $perbaikan->teknisi_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            // Cek apakah teknisi sudah mengerjakan tugas lain.
+            if ($request->status === 'Diproses') {
+
+                $tugasAktif = Perbaikan::where(
+                    'teknisi_id',
+                    $perbaikan->teknisi_id
+                )
+                    ->where('status', 'Diproses')
+                    ->where('id', '!=', $perbaikan->id)
+                    ->exists();
+
+                if ($tugasAktif) {
+                    throw ValidationException::withMessages([
+                        'status' => 'Kamu masih memiliki tugas yang sedang diproses. Selesaikan terlebih dahulu sebelum mengambil tugas berikutnya.',
+                    ]);
+                }
+
+                // Tugas yang sudah selesai tidak boleh dimulai ulang.
+                if ($perbaikan->status === 'Selesai') {
+                    throw ValidationException::withMessages([
+                        'status' => 'Tugas yang sudah selesai tidak dapat diproses kembali.',
+                    ]);
+                }
+            }
+
+            // Simpan perubahan tugas.
+            $perbaikan->update([
                 'status' => $request->status,
+                'catatan_teknisi' => $request->catatan_teknisi,
+                'tanggal_mulai' => $request->tanggal_mulai,
+                'tanggal_selesai' => $request->tanggal_selesai,
             ]);
 
-        return back()->with('success', 'Status perbaikan berhasil diperbarui.');
+            // Sinkronkan status laporan.
+            Laporan::where('id', $perbaikan->laporan_id)
+                ->update([
+                    'status' => $request->status,
+                ]);
+        });
+
+        return back()->with(
+            'success',
+            'Status tugas berhasil diperbarui.'
+        );
     }
 
     /**
@@ -94,21 +145,37 @@ class PerbaikanController extends Controller
      */
     public function destroy(int $id)
     {
-        $perbaikan = Perbaikan::findOrFail($id);
+        DB::transaction(function () use ($id) {
 
-        // Kembalikan status laporan ke Menunggu
-        Laporan::where('id', $perbaikan->laporan_id)
-            ->update([
-                'status' => 'Menunggu',
-            ]);
+            $perbaikan = Perbaikan::findOrFail($id);
 
-        $perbaikan->delete();
+            $laporanId = $perbaikan->laporan_id;
 
-        return back()->with('success', 'Tugas perbaikan berhasil dihapus.');
+            $perbaikan->delete();
+
+            // Jika masih ada tugas lain untuk laporan ini,
+            // jangan langsung mengubah status laporannya.
+            $masihAdaTugas = Perbaikan::where(
+                'laporan_id',
+                $laporanId
+            )->exists();
+
+            if (!$masihAdaTugas) {
+                Laporan::where('id', $laporanId)
+                    ->update([
+                        'status' => 'Menunggu',
+                    ]);
+            }
+        });
+
+        return back()->with(
+            'success',
+            'Tugas perbaikan berhasil dihapus.'
+        );
     }
 
     /**
-     * Halaman teknisi (Tugas Saya)
+     * Halaman tugas teknisi
      */
     public function tugasTeknisi(int $teknisiId)
     {

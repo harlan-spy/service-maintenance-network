@@ -1,4 +1,6 @@
+
 <?php
+
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AuthController;
@@ -88,22 +90,11 @@ Route::middleware(['auth'])
     ->name('user.')
     ->group(function () {
 
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard User
-        |--------------------------------------------------------------------------
-        */
-
+        // Dashboard User
         Route::get('/dashboard', [LaporanController::class, 'dashboard'])
             ->name('dashboard');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Buat Laporan
-        |--------------------------------------------------------------------------
-        */
-
+        // Buat Laporan
         Route::get('/buat-laporan', function () {
             return view('user.buat-laporan');
         })->name('buat-laporan');
@@ -111,59 +102,30 @@ Route::middleware(['auth'])
         Route::post('/buat-laporan', [LaporanController::class, 'store'])
             ->name('buat-laporan.store');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Laporan Saya
-        |--------------------------------------------------------------------------
-        */
-
+        // Laporan Saya
         Route::get('/laporan', [LaporanController::class, 'index'])
             ->name('laporan');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Detail Laporan
-        |--------------------------------------------------------------------------
-        */
-
+        // Detail Laporan
         Route::get('/laporan/{id}', [LaporanController::class, 'show'])
             ->name('detail-laporan');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Update Laporan
-        |--------------------------------------------------------------------------
-        */
-
+        // Update Laporan
         Route::put('/laporan/{id}', [LaporanController::class, 'update'])
             ->name('laporan.update');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Hapus Laporan
-        |--------------------------------------------------------------------------
-        */
-
+        // Hapus Laporan
         Route::delete('/laporan/{id}', [LaporanController::class, 'destroy'])
             ->name('laporan.destroy');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Profil
-        |--------------------------------------------------------------------------
-        */
-
+        // Profil
         Route::get('/profil', function () {
             return view('user.profil');
         })->name('profil');
 
         Route::put('/profil', [UserController::class, 'update'])
             ->name('profil.update');
+
     });
 
 
@@ -178,66 +140,27 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.')
     ->group(function () {
 
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard Admin
-        |--------------------------------------------------------------------------
-        */
-
+        // Dashboard Admin
         Route::get('/dashboard', [LaporanController::class, 'adminDashboard'])
             ->name('dashboard');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Kelola Laporan
-        |--------------------------------------------------------------------------
-        */
-
+        // Kelola Laporan
         Route::get('/laporan', [LaporanController::class, 'adminIndex'])
             ->name('laporan');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Detail Laporan
-        |--------------------------------------------------------------------------
-        */
-
+        // Detail Laporan
         Route::get('/laporan/{id}', [LaporanController::class, 'adminShow'])
             ->name('detail-laporan');
 
+        // Tugaskan Teknisi
+        Route::post('/laporan/{id}/assign', [LaporanController::class, 'assignTechnician'])
+            ->name('teknisi.assign');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Tugaskan Teknisi
-        |--------------------------------------------------------------------------
-        */
+        // Simpan Catatan Admin
+        Route::post('/laporan/{id}/catatan', [LaporanController::class, 'saveAdminNote'])
+            ->name('laporan.save-note');
 
-      Route::post(
-    '/laporan/{id}/assign',
-    [LaporanController::class, 'assignTechnician']
-)->name('teknisi.assign');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Simpan Catatan Admin
-        |--------------------------------------------------------------------------
-        */
-
-        Route::post(
-            '/laporan/{id}/catatan',
-            [LaporanController::class, 'saveAdminNote']
-        )->name('laporan.save-note');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Teknisi
-        |--------------------------------------------------------------------------
-        */
-
+        // Kelola Teknisi
         Route::get('/teknisi', [TeknisiController::class, 'index'])
             ->name('teknisi');
 
@@ -253,32 +176,17 @@ Route::middleware(['auth', 'admin'])
         Route::delete('/teknisi/{id}', [TeknisiController::class, 'destroy'])
             ->name('teknisi.destroy');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Pelanggan
-        |--------------------------------------------------------------------------
-        */
-
+        // Pelanggan
         Route::get('/pelanggan', function () {
             return view('admin.pelanggan');
         })->name('pelanggan');
 
-       
     });
 
 
 /*
 |--------------------------------------------------------------------------
 | TEKNISI
-|--------------------------------------------------------------------------
-|
-| Semua halaman panel teknisi menggunakan prefix:
-| /teknisi
-|
-| Dan nama route:
-| teknisi.*
-|
 |--------------------------------------------------------------------------
 */
 
@@ -287,55 +195,28 @@ Route::middleware(['auth'])
     ->name('teknisi.')
     ->group(function () {
 
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard Teknisi
-        |--------------------------------------------------------------------------
-        | URL  : /teknisi/dashboard
-        | Name : teknisi.dashboard
-        |--------------------------------------------------------------------------
-        */
-
+        // Dashboard Teknisi
         Route::get('/dashboard', [TeknisiController::class, 'dashboard'])
             ->name('dashboard');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Tugas Saya
-        |--------------------------------------------------------------------------
-        | URL  : /teknisi/tugas
-        | Name : teknisi.tugas
-        |--------------------------------------------------------------------------
-        */
-
+        // Tugas Saya
         Route::get('/tugas', [TeknisiController::class, 'tugas'])
-    ->name('tugas');
+            ->name('tugas');
 
-    Route::post('/tugas/{id}/selesai', [TeknisiController::class, 'selesaikanTugas'])
-    ->name('tugas.selesai');
+        // Ambil Tugas
+        Route::post('/tugas/{id}/ambil', [TeknisiController::class, 'mulaiTugas'])
+            ->name('tugas.ambil');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Riwayat
-        |--------------------------------------------------------------------------
-        | URL  : /teknisi/riwayat
-        | Name : teknisi.riwayat
-        |--------------------------------------------------------------------------
-        */
+        // Selesaikan Tugas
+        Route::post('/tugas/{id}/selesai', [TeknisiController::class, 'selesaikanTugas'])
+            ->name('tugas.selesai');
 
+        // Riwayat
         Route::get('/riwayat', [TeknisiController::class, 'riwayat'])
-    ->name('riwayat');
+            ->name('riwayat');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Ganti Akun
-        |--------------------------------------------------------------------------
-        | URL  : /teknisi/akun
-        | Name : teknisi.akun
-        |--------------------------------------------------------------------------
-        */
-
+        // Akun
         Route::get('/akun', [TeknisiController::class, 'akun'])
-    ->name('akun');
+            ->name('akun');
+
     });

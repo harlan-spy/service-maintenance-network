@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+</html><!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -7,279 +7,368 @@
 
     <title>Login Teknisi - Lapor WiFi</title>
 
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="{{ asset('teknisi/css/style.css') }}">
+
+    <!-- CSS KHUSUS LOGIN TEKNISI -->
     <link rel="stylesheet" href="{{ asset('teknisi/css/login.css') }}">
 </head>
 
 <body>
 
-    <div class="login-page">
+<div class="login-page">
 
-        <!-- =========================
-             PANEL KIRI
-        ========================== -->
+    <!-- ================= LEFT SIDE ================= -->
 
-        <section class="login-left">
+    <div class="login-showcase">
 
-            <div class="left-content">
+        <div class="showcase-content">
 
-                <!-- BRAND HEADER -->
+            <div class="showcase-brand">
 
-                <div class="brand-header">
+                <div class="showcase-logo">
+                    LW
+                </div>
 
-                    <!-- LOGO WIFI -->
+                <div>
+                    <h2>Lapor WiFi</h2>
+                    <span>Service Maintenance System</span>
+                </div>
 
-                    <div class="logo-box">
+            </div>
 
-                        <div class="wifi-icon">
+            <div class="showcase-text">
 
-                            <span class="wifi-arc arc-1"></span>
-                            <span class="wifi-arc arc-2"></span>
-                            <span class="wifi-arc arc-3"></span>
-                            <span class="wifi-dot"></span>
+                <span class="showcase-label">
+                    TEKNISI
+                </span>
 
-                        </div>
+                <h1>
+                    Tangani kendala
+                    <span>jaringan WiFi</span>
+                    dengan lebih mudah.
+                </h1>
+
+                <p>
+                    Terima tugas perbaikan, tangani laporan pelanggan,
+                    dan pantau proses maintenance jaringan WiFi
+                    dengan cepat dan terorganisir.
+                </p>
+
+            </div>
+
+            <div class="showcase-features">
+
+                <!-- FEATURE 1 -->
+
+                <div class="showcase-feature">
+
+                    <div class="feature-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16v16H4z"></path>
+                            <path d="M8 8h8"></path>
+                            <path d="M8 12h6"></path>
+                            <path d="M8 16h4"></path>
+                        </svg>
 
                     </div>
 
-                    <!-- BRAND -->
+                    <div>
+                        <strong>Tugas Maintenance</strong>
 
-                    <div class="brand">
-
-                        <h1>
-                            Lapor <span>WiFi</span>
-                        </h1>
-
-                        <p>
-                            TEKNISI PANEL
-                        </p>
-
+                        <span>
+                            Lihat laporan dan tugas perbaikan
+                        </span>
                     </div>
 
                 </div>
 
+                <!-- FEATURE 2 -->
 
-                <!-- TEXT -->
+                <div class="showcase-feature">
 
-                <div class="welcome">
+                    <div class="feature-icon">
 
-                    <span class="welcome-label">
-                        SERVICE MAINTENANCE
-                    </span>
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="7" r="4"></circle>
+                            <path d="M4 21c0-4 3-7 8-7s8 3 8 7"></path>
+                        </svg>
 
-                    <h2>
-                        Laporkan Kendala<br>
-                        WiFi dengan Mudah
-                    </h2>
+                    </div>
 
-                    <p>
-                        Sampaikan kendala jaringan WiFi Anda
-                        dan pantau proses perbaikannya dengan mudah.
-                    </p>
+                    <div>
+                        <strong>Penanganan Pelanggan</strong>
 
-                </div>
-
-
-                <!-- WIFI BESAR -->
-
-                <div class="big-wifi">
-
-                    <span class="big-arc big-arc-1"></span>
-                    <span class="big-arc big-arc-2"></span>
-                    <span class="big-arc big-arc-3"></span>
-                    <span class="big-dot"></span>
+                        <span>
+                            Tangani kendala jaringan pelanggan
+                        </span>
+                    </div>
 
                 </div>
 
+                <!-- FEATURE 3 -->
 
-                <!-- FITUR -->
+                <div class="showcase-feature">
 
-                <div class="features">
+                    <div class="feature-icon">
 
-                    <span>
-                        • Sistem Pelaporan WiFi
-                    </span>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 18V6"></path>
+                            <path d="M4 18h16"></path>
+                            <path d="M7 15l4-4 3 2 5-6"></path>
+                        </svg>
 
-                    <span>
-                        • Cepat &amp; Terorganisir
-                    </span>
+                    </div>
+
+                    <div>
+                        <strong>Pantau Perbaikan</strong>
+
+                        <span>
+                            Perbarui perkembangan maintenance
+                        </span>
+                    </div>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
+        <div class="showcase-footer">
+            Lapor WiFi &copy; 2026
+        </div>
 
-        <!-- =========================
-             PANEL KANAN
-        ========================== -->
+    </div>
 
-        <section class="login-right">
+    <!-- ================= RIGHT SIDE ================= -->
 
-            <div class="login-form-container">
+    <div class="login-section">
 
-                <!-- HEADING -->
+        <div class="login-box">
 
-                <div class="form-heading">
+            <!-- MOBILE BRAND -->
 
-                    <span class="form-label">
-                        SELAMAT DATANG KEMBALI
-                    </span>
+            <div class="mobile-login-brand">
 
-                    <h2>
-                        Masuk ke Akun
-                    </h2>
+                <div class="mobile-brand-logo">
+                    LW
+                </div>
 
-                    <p>
-                        Silakan masuk untuk melanjutkan ke sistem.
-                    </p>
+                <div>
+                    <strong>Lapor WiFi</strong>
+                    <span>Teknisi Panel</span>
+                </div>
+
+            </div>
+
+            <!-- HEADER -->
+
+            <div class="login-header">
+
+                <div class="login-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
 
                 </div>
 
+                <h1>
+                    Selamat Datang
+                </h1>
 
-                <!-- FORM -->
+                <p>
+                    Silakan masuk untuk mengakses
+                    panel teknisi.
+                </p>
 
-                <form
-                    action="{{ route('teknisi.login.store') }}"
-                    method="POST"
-                    id="loginForm"
-                >
+            </div>
 
-                    @csrf
+            <!-- FORM LOGIN -->
 
+            <form
+                action="{{ route('teknisi.login.store') }}"
+                method="POST"
+                id="loginForm"
+            >
 
-                    <!-- EMAIL -->
+                @csrf
 
-                    <div class="form-group">
+                <!-- EMAIL -->
 
-                        <label for="email">
-                            Email
-                        </label>
+                <div class="login-form-group">
 
-                        <div class="input-wrapper">
+                    <label for="email">
+                        Email
+                    </label>
 
-                            <span class="input-icon user-icon">
-                                ●
-                            </span>
+                    <div class="login-input-wrapper">
 
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="Masukkan email"
-                                value="{{ old('email') }}"
-                                autocomplete="username"
-                                required
-                            >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21c0-4 3-7 8-7s8 3 8 7"></path>
+                        </svg>
 
-                        </div>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            placeholder="Masukkan email"
+                            autocomplete="username"
+                            required
+                        >
 
                     </div>
 
+                </div>
 
-                    <!-- PASSWORD -->
+                <!-- PASSWORD -->
 
-                    <div class="form-group">
+                <div class="login-form-group">
+
+                    <div class="password-label-row">
 
                         <label for="password">
                             Password
                         </label>
 
-                        <div class="input-wrapper">
-
-                            <span class="input-icon">
-                                •
-                            </span>
-
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Masukkan password"
-                                autocomplete="current-password"
-                                required
-                            >
-
-                            <button
-                                type="button"
-                                class="show-password"
-                                id="showPassword"
-                            >
-                                Lihat
-                            </button>
-
-                        </div>
-
                     </div>
 
+                    <div class="login-input-wrapper">
 
-                    <!-- ERROR -->
+                        <svg viewBox="0 0 24 24">
+                            <rect
+                                x="5"
+                                y="10"
+                                width="14"
+                                height="11"
+                                rx="2">
+                            </rect>
 
-                    <div
-                        class="login-message"
-                        id="loginMessage"
-                    >
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                        </svg>
 
-                        @if ($errors->any())
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Masukkan password"
+                            autocomplete="current-password"
+                            required
+                        >
 
-                            {{ $errors->first() }}
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="showPassword"
+                            aria-label="Tampilkan password"
+                        >
 
-                        @endif
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
+                                <circle cx="12" cy="12" r="2.5"></circle>
+                            </svg>
+
+                        </button>
 
                     </div>
-
-
-                    <!-- SUCCESS -->
-
-                    @if (session('success'))
-
-                        <div class="login-message">
-                            {{ session('success') }}
-                        </div>
-
-                    @endif
-
-
-                    <!-- BUTTON -->
-
-                    <button
-                        type="submit"
-                        class="login-button"
-                        id="loginButton"
-                    >
-
-                        <span>
-                            Masuk ke Panel
-                        </span>
-
-                        <span class="arrow">
-                            →
-                        </span>
-
-                    </button>
-
-                </form>
-
-
-                <!-- FOOTER -->
-
-                <div class="login-footer">
-
-                    Lapor WiFi • Teknisi Panel
 
                 </div>
 
+                <!-- ERROR MESSAGE -->
+
+                <div
+                    class="form-message error"
+                    id="loginMessage"
+                >
+
+                    @if ($errors->any())
+                        {{ $errors->first() }}
+                    @endif
+
+                </div>
+
+                <!-- SUCCESS MESSAGE -->
+
+                @if (session('success'))
+
+                    <div class="form-message success">
+                        {{ session('success') }}
+                    </div>
+
+                @endif
+
+                <!-- REMEMBER -->
+
+                <div class="login-options">
+
+                    <label class="remember-me">
+
+                        <input
+                            type="checkbox"
+                            name="remember"
+                        >
+
+                        <span>
+                            Ingat saya
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-submit-button"
+                    id="loginButton"
+                >
+
+                    Masuk ke Panel Teknisi
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 12h14"></path>
+                        <path d="M13 6l6 6-6 6"></path>
+                    </svg>
+
+                </button>
+
+            </form>
+
+            <!-- SECURITY -->
+
+            <div class="login-security">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                </svg>
+
+                <span>
+                    Sistem aman dan terlindungi
+                </span>
+
             </div>
 
-        </section>
+            <!-- FOOTER -->
+
+            <div class="login-footer">
+                Lapor WiFi &copy; 2026
+            </div>
+
+        </div>
 
     </div>
 
+</div>
 
-    <!-- JAVASCRIPT -->
+<!-- JAVASCRIPT TEKNISI -->
 
-    <script src="{{ asset('teknisi/js/login.js') }}"></script>
+<script src="{{ asset('teknisi/js/login.js') }}"></script>
 
 </body>
-
 </html>
